@@ -207,10 +207,11 @@ internal sealed partial class DesktopWindow : Window
             DragRegion();
         }
         var entries = group.Items.Select(shelf.Find).ToArray();
-        string key = JsonSerializer.Serialize(entries.Select(e => new { e.Recipe, e.ProtectedAddress, e.ScienceOnline }));
+        string key = JsonSerializer.Serialize(entries.Select(e => new { Recipe = Untitled(e.Recipe), e.ProtectedAddress, e.ScienceOnline }));
         string targets = JsonSerializer.Serialize(shelf.Widgets.Select(e => new { e.Recipe.Id, e.Recipe.Title }));
         bool refreshMenus = targets != menuTargets;
         menuTargets = targets;
+        Title = (library == null ? "Preview · " : "") + string.Join(" + ", entries.Select(e => e.Recipe.Title));
         if (signature == key)
         {
             // Adding another gadget changes Group with, not the state of an open puzzle or clock.
@@ -218,11 +219,12 @@ internal sealed partial class DesktopWindow : Window
             {
                 if (refreshMenus) views[i].SetMenu(Menu(entries[i].Recipe.Id, shelf));
                 views[i].SetTimer(entries[i].Timer);
+                views[i].SetTitle(entries[i].Recipe.Title);
             }
+            if (Frameless) NameClose(entries[0].Recipe.Title);
             return;
         }
         signature = key;
-        Title = (library == null ? "Preview · " : "") + string.Join(" + ", entries.Select(e => e.Recipe.Title));
         Clear();
         foreach (var entry in entries)
         {
@@ -234,6 +236,9 @@ internal sealed partial class DesktopWindow : Window
         }
         DragRegion();
     }
+
+    // A new name must not stop music or reset a puzzle. Cards can show their title, so those are drawn again.
+    private static Recipe Untitled(Recipe recipe) => recipe.Kind == "classic" ? recipe with { Title = "" } : recipe;
 
     private MenuFlyout Menu(string id, Shelf shelf)
     {

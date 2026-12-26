@@ -10,7 +10,7 @@ In **My widgets**, scroll through the gallery or use the alphabetical **Jump to*
 
 Select a new card to preview and name it. **Library only** saves it without opening a window. **Add to desktop** saves and opens it. **Cancel** leaves your library alone. **Design your own** opens the web designer.
 
-Select **Saved** to see just your own cards. Closing or hiding a widget brings back **+**. Select the card to put the same widget back on the desktop with its settings intact. **On desktop** means it's already open. Use **…** for **Hide**, **Export**, **Source** or **Settings** where applicable. Choose **Add another from template** only if you want a separate copy without the saved connection.
+Select **Saved** to see just your own cards. Closing or hiding a widget brings back **+**. Select the card to put the same widget back on the desktop with its settings intact. **On desktop** means it's already open. Use **…** for **Hide**, **Rename**, **Export**, **Source** or **Settings** where applicable. Choose **Add another from template** only if you want a separate copy without the saved connection.
 
 The [web gallery](https://widgetcanvas.net/examples/) and designer use the same catalog as the Windows app. Search and category filters work locally. **Saved** on the web remembers only bookmarked template IDs in that browser; it doesn't read or sync your Windows library. Previews use sample data and never read your devices.
 

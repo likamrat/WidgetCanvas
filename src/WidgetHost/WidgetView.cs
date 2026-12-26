@@ -19,6 +19,7 @@ internal sealed class WidgetView : IDisposable
     private readonly MainWindow? library;
     private readonly TextBlock message = Ui.Label("Loading…");
     private readonly FrameworkElement status;
+    private readonly TextBlock? heading;
     private Entry entry;
     private Snapshot? snapshot;
     private DateTimeOffset next = DateTimeOffset.MaxValue;
@@ -60,9 +61,9 @@ internal sealed class WidgetView : IDisposable
         var header = new Grid { ColumnSpacing = 8 };
         header.ColumnDefinitions.Add(new());
         header.ColumnDefinitions.Add(new() { Width = GridLength.Auto });
-        var title = Ui.Label(recipe.Title, "Subtitle");
-        title.VerticalAlignment = VerticalAlignment.Center;
-        header.Children.Add(title);
+        heading = Ui.Label(recipe.Title, "Subtitle");
+        heading.VerticalAlignment = VerticalAlignment.Center;
+        header.Children.Add(heading);
         Grid.SetColumn(Options, 1);
         header.Children.Add(Options);
         panel.Children.Add(header);
@@ -121,6 +122,13 @@ internal sealed class WidgetView : IDisposable
         entry = entry with { Timer = timer };
         lastSecond = -1;
         Tick();
+    }
+
+    public void SetTitle(string title)
+    {
+        if (heading != null) heading.Text = title;
+        AutomationProperties.SetName(Options, "Options for " + title);
+        if (ToolTipService.GetToolTip(Options) != null) ToolTipService.SetToolTip(Options, "Options for " + title);
     }
 
     public void SetMenu(MenuFlyout menu)

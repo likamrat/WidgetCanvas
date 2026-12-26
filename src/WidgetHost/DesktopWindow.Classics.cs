@@ -24,7 +24,7 @@ internal sealed partial class DesktopWindow
         Margin = new Thickness(2, 4, 2, 0), VerticalAlignment = VerticalAlignment.Top, Opacity = 0,
         Background = new SolidColorBrush(Microsoft.UI.ColorHelper.FromArgb(222, 23, 31, 42))
     };
-    private Button? resize;
+    private Button? resize, close;
     private DesktopClassic? silhouette;
     private (int Width, int Height, int Tools, bool RailVisible) clipSize;
     private Point? pressed;
@@ -108,6 +108,13 @@ internal sealed partial class DesktopWindow
         }), true);
     }
 
+    private void NameClose(string title)
+    {
+        if (close == null) return;
+        AutomationProperties.SetName(close, "Close " + title);
+        ToolTipService.SetToolTip(close, "Close " + title);
+    }
+
     private void SetClassicContent(WidgetView view, Recipe recipe)
     {
         var design = recipe.Classic!;
@@ -136,11 +143,15 @@ internal sealed partial class DesktopWindow
             tools.Children.Add(b);
             return b;
         }
-        void CloseButton() => Tool("\uE8BB", "Close " + recipe.Title).Click += (_, _) =>
+        void CloseButton()
         {
-            if (library == null) Close();
-            else library.Change(s => s.Hide(recipe.Id));
-        };
+            close = Tool("\uE8BB", "Close " + recipe.Title);
+            close.Click += (_, _) =>
+            {
+                if (library == null) Close();
+                else library.Change(s => s.Hide(recipe.Id));
+            };
+        }
         if (!design.IsPlayer) CloseButton();
         resize = Tool("\uE740", "Toggle gadget size");
         resize.Click += (_, _) =>
