@@ -179,6 +179,11 @@ public sealed partial class MainWindow
     {
         if (button.Tag is CancellationTokenSource { IsCancellationRequested: false }) return;
         var card = (GalleryCard)button.CommandParameter;
+        if (card.Design.Kind == "copilot")
+        {
+            body.Child ??= CopilotView.Preview(card.Title, small: true);
+            return;
+        }
         // Schedules, sample timestamps and saved observing sites depend on the current minute.
         long minute = card.Design.Kind is "everyday" or "json" or "rss" or "status" or "glucose" ||
             (card.Saved && card.Design.Kind == "science") ? DateTimeOffset.UtcNow.Ticks / TimeSpan.TicksPerMinute : 0;
@@ -317,7 +322,7 @@ public sealed partial class MainWindow
             Add("Settings", "Science", async () => await ConfigureScience(store.Read().Find(id)));
         else if (card.Design.Plan?.Editable == true)
             Add("Settings", "Plan", async () => await ConfigurePlan(store.Read().Find(id)));
-        if (card.Design.Kind is not ("timer" or "note" or "system" or "science" or "everyday" or "classic"))
+        if (card.Design.Kind is not ("timer" or "note" or "system" or "science" or "everyday" or "classic" or "copilot"))
             Add("Source", "Source", async () => await Configure(store.Read().Find(id)));
         Add("Rename", "Rename", async () => await Rename(id));
         Add("Export", "Export", async () => await ExportWidget(id));
